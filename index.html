@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidoer - Mincha, Ma'ariv & Brachot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #2c2c2c;
+            font-family: 'Crimson Pro', 'Georgia', serif;
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background-color: #fdf5e6;
+            padding: 20px 0 40px 0;
+            box-sizing: border-box;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            min-height: 100vh;
+            border-left: 1px solid #e0d0b0;
+            border-right: 1px solid #e0d0b0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            border-bottom: 1px solid #e0d0b0;
+            margin-bottom: 20px;
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            background-color: #fdf5e6;
+            z-index: 100;
+        }
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 12px 20px;
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.1em;
+            cursor: pointer;
+            color: #888;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .tab-button.active {
+            color: #5d4037;
+            border-bottom: 3px solid #d0c0a0;
+            font-weight: 600;
+        }
+        .tab-button:hover {
+            color: #5d4037;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 0 25px;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+            border-bottom: 2px solid #e0d0b0;
+            padding-bottom: 10px;
+        }
+        h2 {
+            font-size: 1.1em;
+            margin-top: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #5d4037;
+            border-bottom: 1px solid #d0c0a0;
+            padding-bottom: 5px;
+        }
+        h3 {
+            font-size: 1.3em;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .section {
+            margin-bottom: 35px;
+        }
+        .special-day {
+            font-style: italic;
+            margin-left: 10px;
+            border-left: 3px solid #d0c0a0;
+            padding-left: 15px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            color: #6d4c41;
+            font-size: 0.95em;
+            background-color: rgba(255, 255, 255, 0.3);
+            padding: 10px 15px;
+        }
+        .special-day-title {
+            font-weight: 600;
+            color: #5d4037;
+            display: block;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+        .instruction {
+            font-size: 0.85em;
+            color: #777;
+            font-style: italic;
+            margin-bottom: 10px;
+            display: block;
+            line-height: 1.4;
+        }
+        p {
+            margin: 15px 0;
+            font-size: 1.15em;
+        }
+        
+        .dutch {
+            margin: 15px 0 5px 0;
+            font-size: 1.15em;
+            color: #1a1a1a;
+            font-weight: 400;
+        }
+        .english {
+            margin: 0 0 25px 0;
+            font-size: 1.05em;
+            color: #666;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                border: none;
+            }
+            .tab-button {
+                padding: 10px 12px;
+                font-size: 0.95em;
+            }
+            .tab-content {
+                padding: 0 15px;
+            }
+            h1 { font-size: 1.6em; }
+            p, .dutch { font-size: 1.1em; }
+        }
+        .footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 0.8em;
+            color: #999;
+            letter-spacing: 1px;
+            padding-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="tabs-nav">
+            <button class="tab-button active" onclick="openTab(event, 'mincha')">Mincha</button>
+            <button class="tab-button" onclick="openTab(event, 'maariv')">Ma'ariv</button>
+            <button class="tab-button" onclick="openTab(event, 'brachot')">Brachot</button>
+        </nav>
+
+        <!-- MINCHA CONTENT -->
+        <div id="mincha" class="tab-content active">
+            <h1>Mincha voor Doordeweeks</h1>
+
+            <div class="section">
+                <h2>Ashrei</h2>
+                <p>Happy are those who dwell in Your House; they shall continue to praise You, Selah!</p>
+                <p>Happy are the people for whom this is so; happy are the people whose God is the LORD.</p>
+                <p>A song of praise by David.</p>
+                <p>I will exalt You, my God, the King, and bless Your name for ever and all time. Every day I will bless You, and praise Your name for ever and all time. Great is the LORD and greatly to be praised; His greatness is unfathomable. One generation will praise Your works to the next, and tell of Your mighty deeds. On the glorious splendor of Your majesty I will meditate, and on the acts of Your wonders. They shall talk of the power of Your awesome deeds, and I will tell of Your greatness. They shall recite the record of Your great goodness, and sing with joy of Your righteousness. The LORD is gracious and compassionate, slow to anger and great in loving-kindness. The LORD is good to all, and His compassion extends to all His works. All Your works shall thank You, LORD, and Your devoted ones shall bless You. They shall talk of the glory of Your kingship, and speak of Your might. To make known to mankind His mighty deeds and the glorious majesty of His kingship. Your kingdom is an everlasting kingdom, and Your reign is for all generations. The LORD supports all who fall, and raises all who are bowed down. All raise their eyes to You in hope, and You give them their food in due season. You open Your hand, and satisfy every living thing with favor. The LORD is righteous in all His ways, and kind in all He does. The LORD is close to all who call on Him, to all who call on Him in truth. He fulfills the will of those who revere Him; He hears their cry and saves them. The LORD guards all who love Him, but all the wicked He will destroy. My mouth shall speak the praise of the LORD, and all creatures shall bless His holy name for ever and all time.</p>
+                <p>We will bless the LORD now and for ever. Halleluya!</p>
+            </div>
+
+            <div class="section">
+                <h2>Amida</h2>
+                <p class="instruction">When I proclaim the LORD's name, give glory to our God. O LORD, open my lips, so that my mouth may declare Your praise.</p>
+                
+                <h3>Patriarchs</h3>
+                <p>Blessed are You, LORD our God and God of our fathers, God of Abraham, God of Isaac and God of Jacob; the great, mighty and awesome God, God Most High, who bestows acts of loving-kindness and creates all, who remembers the loving-kindness of the fathers and will bring a Redeemer to their children's children for the sake of His name, in love.</p>
+                <div class="special-day">
+                    <span class="special-day-title">Tussen Rosh HaShana & Yom Kippur:</span>
+                    Remember us for life, O King who desires life, and write us in the book of life – for Your sake, O God of life.
+                </div>
+                <p>King, Helper, Savior, Shield: Blessed are You, LORD, Shield of Abraham.</p>
+
+                <h3>Divine Might</h3>
+                <p>You are eternally mighty, LORD. You give life to the dead and have great power to save.</p>
+                <div class="special-day">
+                    <span class="special-day-title">In de herfst & winter:</span> He makes the wind blow and the rain fall.<br>
+                    <span class="special-day-title">In Israël, in de lente:</span> He causes the dew to fall.
+                </div>
+                <p>He sustains the living with loving-kindness, and with great compassion revives the dead. He supports the fallen, heals the sick, sets captives free, and keeps His faith with those who sleep in the dust. Who is like You, Master of might, and to whom can You be compared, O King who brings death and gives life, and makes salvation grow?</p>
+                <div class="special-day">
+                    <span class="special-day-title">Tussen Rosh HaShana & Yom Kippur:</span>
+                    Who is like You, compassionate Father, who remembers His creatures in compassion, for life?
+                </div>
+                <p>Faithful are You to revive the dead. Blessed are You, LORD, who revives the dead.</p>
+
+                <h3>Holiness</h3>
+                <p>You are holy and Your name is holy, and holy ones praise You daily, Selah!</p>
+                <p>Blessed are You, LORD, the holy God.</p>
+                <div class="special-day">
+                    <span class="special-day-title">Tussen Rosh HaShana & Yom Kippur:</span>
+                    ...the holy King.
+                </div>
+
+                <h3>Knowledge</h3>
+                <p>You grace humanity with knowledge and teach mortals understanding. Grace us with the knowledge, understanding and discernment that come from You. Blessed are You, LORD, who graciously grants knowledge.</p>
+
+                <h3>Repentance</h3>
+                <p>Bring us back, our Father, to Your Torah. Draw us near, our King, to Your service. Lead us back to You in perfect repentance. Blessed are You, LORD, who desires repentance.</p>
+
+                <h3>Forgiveness</h3>
+                <p>Forgive us, our Father, for we have sinned. Pardon us, our King, for we have transgressed; for You pardon and forgive. Blessed are You, LORD, the gracious One who repeatedly forgives.</p>
+
+                <h3>Redemption</h3>
+                <p>Look on our affliction, plead our cause, and redeem us soon for Your name's sake, for You are a powerful Redeemer. Blessed are You, LORD, the Redeemer of Israel.</p>
+
+                <h3>Healing</h3>
+                <p>Heal us, LORD, and we shall be healed. Save us and we shall be saved, for You are our praise. Bring complete recovery for all our ailments, for You, God, King, are a faithful and compassionate Healer. Blessed are You, LORD, Healer of the sick of His people Israel.</p>
+
+                <h3>Prosperity</h3>
+                <p>Bless this year for us, LORD our God, and all its types of produce for good.</p>
+                <div class="special-day">
+                    <span class="special-day-title">In de winter:</span> Grant dew and rain as a blessing<br>
+                    <span class="special-day-title">In andere seizoenen:</span> Grant blessing
+                </div>
+                <p>on the face of the earth, and from its goodness satisfy us, blessing our year as the best of years. Blessed are You, LORD, who blesses the years.</p>
+
+                <h3>Ingathering of Exiles</h3>
+                <p>Sound the great shofar for our freedom, raise high the banner to gather our exiles, and gather us together from the four quarters of the earth. Blessed are You, LORD, who gathers the dispersed of His people Israel.</p>
+
+                <h3>Justice</h3>
+                <p>Restore our judges as at first, and our counselors as at the beginning, and remove from us sorrow and sighing. May You alone, LORD, reign over us with loving-kindness and compassion, and vindicate us in justice. Blessed are You, LORD, the King who loves righteousness and justice.</p>
+                <div class="special-day">
+                    <span class="special-day-title">Tussen Rosh HaShana & Yom Kippur:</span>
+                    ...the King of justice.
+                </div>
+
+                <h3>Against Informers</h3>
+                <p>For the slanderers let there be no hope, and may all wickedness perish in an instant. May all Your people's enemies swiftly be cut down. May You swiftly uproot, crush, cast down and humble the arrogant swiftly in our days. Blessed are You, LORD, who destroys enemies and humbles the arrogant.</p>
+
+                <h3>The Righteous</h3>
+                <p>To the righteous, the pious, the elders of Your people the house of Israel, the remnant of their scholars, the righteous converts, and to us, may Your compassion be aroused, LORD our God. Grant a good reward to all who sincerely trust in Your name. Set our lot with them, so that we may never be ashamed, for in You we trust. Blessed are You, LORD, who is the support and trust of the righteous.</p>
+
+                <h3>Rebuilding Jerusalem</h3>
+                <p>To Jerusalem, Your city, may You return in compassion, and may You dwell in it as You promised. May You rebuild it rapidly in our days as an everlasting structure, and install within it soon the throne of David. Blessed are You, LORD, who builds Jerusalem.</p>
+                <div class="special-day">
+                    <span class="special-day-title">Op Tisha B'Av:</span>
+                    Console, O LORD our God, the mourners of Zion and the mourners of Jerusalem, and the city that is in sorrow, laid waste, scorned and desolate; that grieves for the loss of its children, that is laid waste of its dwellings, robbed of its glory, desolate without inhabitants. For You, O LORD, consumed it with fire, and with fire You will rebuild it in the future.
+                </div>
+
+                <h3>Kingdom of David</h3>
+                <p>May the offshoot of Your servant David soon flower, and may his pride be raised high by Your salvation, for we wait for Your salvation all day. Blessed are You, LORD, who makes the glory of salvation flourish.</p>
+
+                <h3>Shma Koleinu</h3>
+                <p>Listen to our voice, LORD our God. Spare us and have compassion on us, and in compassion and favor accept our prayer, for You, God, listen to prayers and pleas. Do not turn us away, O our King, empty-handed from Your presence, for You listen with compassion to the prayer of Your people Israel. Blessed are You, LORD, who listens to prayer.</p>
+                <div class="special-day">
+                    <span class="special-day-title">Op vastendagen (Aneinu):</span>
+                    Answer us, LORD, answer us on our Fast Day, for we are in great distress. Look not at our wickedness. Do not hide Your face from us and do not ignore our plea. Be near to our cry; please let Your loving-kindness comfort us. Even before we call to You, answer us, as is said, "Before they call, I will answer. While they are still speaking, I will hear."
+                </div>
+
+                <h3>Temple Service</h3>
+                <p>Find favor, LORD our God, in Your people Israel and their prayer. Restore the service to Your most holy House, and accept in love and favor the fire-offerings of Israel and their prayer. May the service of Your people Israel always find favor with You.</p>
+                <div class="special-day">
+                    <span class="special-day-title">Op Rosh Hodesh (Ya'aleh V'Yavo):</span>
+                    Our God and God of our ancestors, may there rise, come, reach, appear, be favored, heard, regarded and remembered before You: our recollection and remembrance, the remembrance of our ancestors, the remembrance of the Messiah son of David Your servant, the remembrance of Jerusalem Your holy city, and the remembrance of all Your people the house of Israel – for deliverance and well-being, grace, loving-kindness and compassion, life and peace, on this day of Rosh Hodesh. On it remember us, LORD our God, for good; recollect us for blessing, and deliver us for life. In accord with Your promise of salvation and compassion, spare us and be gracious to us; have compassion on us and deliver us, for our eyes are turned to You because You, God, are a gracious and compassionate King.
+                </div>
+                <p>And may our eyes witness Your return to Zion in compassion. Blessed are You, LORD, who restores His Presence to Zion.</p>
+
+                <h3>Thanksgiving</h3>
+                <p>We give thanks to You, for You are the LORD our God and God of our ancestors for ever and all time. You are the Rock of our lives, Shield of our salvation from generation to generation. We will thank You and declare Your praise for our lives, which are entrusted into Your hand; for our souls, which are placed in Your charge; for Your miracles which are with us every day; and for Your wonders and favors at all times, evening, morning and midday. You are good – for Your compassion never fails. You are compassionate – for Your loving-kindnesses never cease. We have always put our hope in You.</p>
+                
+                <div class="special-day">
+                    <span class="special-day-title">Op Hanukka / Purim (Al HaNissim):</span>
+                    [We thank You also] for the miracles, the redemption, the mighty deeds, the salvations, and the victories in battle which You performed for our ancestors in those days, at this time. (Volledige tekst bij Brachot)
+                </div>
+
+                <p>For all these things may Your name be blessed and exalted, our King, continually, for ever and all time.</p>
+                <div class="special-day">
+                    <span class="special-day-title">Tussen Rosh HaShana & Yom Kippur:</span>
+                    And write, for a good life, all the children of Your covenant.
+                </div>
+                <p>Let all that lives thank You, Selah! and praise Your name in truth, God, our Savior and Help, Selah! Blessed are You, LORD, whose name is "the Good" and to whom thanks are due.</p>
+
+                <h3>Peace</h3>
+                <p>Grant great peace to Your people Israel for ever, for You are the sovereign LORD of all peace; and may it be good in Your eyes to bless Your people Israel at every time, at every hour, with Your peace. Blessed are You, LORD, who blesses His people Israel with peace.</p>
+            </div>
+
+            <div class="section">
+                <h2>Conclusion</h2>
+                <p>My God, guard my tongue from evil and my lips from deceitful speech. To those who curse me, let my soul be silent; may my soul be to all like the dust. Open my heart to Your Torah and let my soul pursue Your commandments. As for all who plan evil against me, swiftly thwart their counsel and frustrate their plans. Act for the sake of Your name; act for the sake of Your right hand; act for the sake of Your holiness; act for the sake of Your Torah.</p>
+                <p>May the words of my mouth and the meditation of my heart find favor before You, LORD, my Rock and Redeemer.</p>
+                <p>May He who makes peace in His high places, make peace for us and all Israel – and say: Amen.</p>
+            </div>
+
+            <div class="section">
+                <h2>Aleinu</h2>
+                <p>It is our duty to praise the Master of all, and ascribe greatness to the Author of creation, who has not made us like the nations of the lands nor placed us like the families of the earth; who has not made our portion like theirs, nor our destiny like all their multitudes. But we bow in worship and thank the Supreme King of kings, the Holy One, blessed be He, who extends the heavens and establishes the earth, whose throne of glory is in the heavens above, and whose power's Presence is in the highest of heights. He is our God; there is no other. Truly He is our King, there is none else, as it is written in His Torah: "You shall know and take to heart this day that the LORD is God, in heaven above and on earth below. There is no other."</p>
+                <p>Therefore, we place our hope in You, LORD our God, that we may soon see the glory of Your power, when You will remove abominations from the earth, and idols will be utterly destroyed, when the world will be perfected under the sovereignty of the Almighty, when all humanity will call on Your name, to turn all the earth's wicked toward You. All the world's inhabitants will realize and know that to You every knee must bow and every tongue swear loyalty. Before You, LORD our God, they will kneel and bow down and give honor to Your glorious name. They will all accept the yoke of Your kingdom, and You will reign over them soon and for ever. For the kingdom is Yours, and to all eternity You will reign in glory, as it is written in Your Torah: "The LORD will reign for ever and ever." And it is said: "Then the LORD shall be King over all the earth; on that day the LORD shall be One and His name One."</p>
+            </div>
+        </div>
+
+        <!-- MA'ARIV CONTENT -->
+        <div id="maariv" class="tab-content">
+            <h1>Ma'ariv voor Doordeweeks</h1>
+
+            <div class="section">
+                <div class="special-day">
+                    <span class="special-day-title">On Motza'ei Shabbat:</span>
+                    Some have the custom to sing Psalm 67 and Psalm 144 before the Ma'ariv Service.
+                </div>
+                <p>He is compassionate. He forgives iniquity and does not destroy. Repeatedly He suppresses His anger, not rousing His full wrath. LORD, save! May the King, answer us on the day we call.</p>
+            </div>
+
+            <div class="section">
+                <h2>Blessings of the Shema</h2>
+                <p class="instruction">The Leader says the following, bowing at "Bless," standing straight at "the LORD":</p>
+                <p><strong>Leader:</strong> BLESS the LORD, the blessed One.</p>
+                <p><strong>Congregation:</strong> Bless the LORD, the blessed One, for ever and all time.</p>
+            </div>
+
+            <div class="section">
+                <h3>Maariv Aravim</h3>
+                <p>Blessed are You, LORD our God, King of the Universe, who by His word brings on evenings, by His wisdom opens the gates of heaven, with understanding makes time change and the seasons rotate, and by His will orders the stars in their constellations in the sky.</p>
+                <p>He creates day and night, rolling away the light before the darkness, and darkness before the light. He makes the day pass and brings on night, distinguishing day from night: the LORD of hosts is His name. May the living and forever enduring God rule over us for all time. Blessed are You, LORD, who brings on evenings.</p>
+            </div>
+
+            <div class="section">
+                <h3>Ahavat Olam</h3>
+                <p>With everlasting love have You loved Your people, the house of Israel. You have taught us Torah and commandments, decrees and laws of justice. Therefore, LORD our God, when we lie down and when we rise up we will speak of Your decrees, rejoicing in the words of Your Torah and Your commandments for ever.</p>
+                <p>For they are our life and the length of our days; on them will we meditate day and night. May You never take away Your love from us. Blessed are You, LORD, who loves His people Israel.</p>
+            </div>
+
+            <div class="section">
+                <h2>De Shema</h2>
+                <p class="instruction">The Shema must be said with intense concentration. When not with a minyan, say: God, faithful King!</p>
+                <p><strong>Listen, Israel: the LORD is our God, the LORD is One.</strong></p>
+                <p class="instruction">Quietly: Blessed be the name of His glorious kingdom for ever and all time.</p>
+                
+                <p>Love the LORD your God with all your heart, with all your soul, and with all your might. These words which I command you today shall be on your heart. Teach them repeatedly to your children, speaking of them when you sit at home and when you travel on the way, when you lie down and when you rise. Bind them as a sign on your hand, and they shall be an emblem between your eyes. Write them on the doorposts of your house and gates.</p>
+                
+                <p>If you indeed heed My commandments with which I charge you today, to love the LORD your God and worship Him with all your heart and with all your soul, I will give rain in your land in its season, the early and late rain; and you shall gather in your grain, wine and oil. I will give grass in your field for your cattle, and you shall eat and be satisfied. Be careful lest your heart be tempted and you go astray and worship other gods, bowing down to them. Then the LORD’s anger will flare against you and He will close the heavens so that there will be no rain. The land will not yield its crops, and you will perish swiftly from the good land that the LORD is giving you. Therefore, set these, My words, on your heart and soul. Bind them as a sign on your hand, and they shall be an emblem between your eyes. Teach them to your children, speaking of them when you sit at home and when you travel on the way, when you lie down and when you rise. Write them on the doorposts of your house and gates, so that you and your children may live long in the land that the LORD swore to your ancestors to give them, for as long as the heavens are above the earth.</p>
+                
+                <p>The LORD spoke to Moses, saying: Speak to the Israelites and tell them to make tassels on the corners of their garments for all generations. They shall attach to the tassel at each corner a thread of blue. This shall be your tassel, and you shall see it and remember all of the LORD’s commandments and keep them, not straying after your heart and after your eyes, following your own sinful desires. Thus you will be reminded to keep all My commandments, and be holy to your God. I am the LORD your God, who brought you out of the land of Egypt to be your God. I am the LORD your God.</p>
+                <p><strong>The LORD your God is true –</strong></p>
+            </div>
+
+            <div class="section">
+                <h3>Emet V'emuna</h3>
+                <p>– and faithful is all this, and firmly established for us that He is the LORD our God, and there is none besides Him, and that we, Israel, are His people. He is our King, who redeems us from the hand of kings and delivers us from the grasp of all tyrants. He is our God, who on our behalf repays our foes and brings just retribution on our mortal enemies; who performs great deeds beyond understanding and wonders beyond number; who kept us alive, not letting our foot slip; who led us on the high places of our enemies, raising our pride above all our foes;</p>
+                <p>who did miracles for us and brought vengeance against Pharaoh; who performed signs and wonders in the land of Ham’s children; who smote in His wrath all the firstborn of Egypt, and brought out His people Israel from their midst into everlasting freedom; who led His children through the divided Reed Sea, plunging their pursuers and enemies into the depths. When His children saw His might, they gave praise and thanks to His name, and willingly accepted His Sovereignty. Moses and the children of Israel then sang a song to You with great joy, and they all exclaimed: <strong>"Who is like You, LORD, among the mighty? Who is like You, majestic in holiness, awesome in praises, doing wonders?"</strong></p>
+                <p>Your children beheld Your majesty as You parted the sea before Moses. "This is my God!" they responded, and then said: "The LORD shall reign for ever and ever." And it is said, "For the LORD has redeemed Jacob and rescued him from a power stronger than his own." Blessed are You, LORD, who redeemed Israel.</p>
+            </div>
+
+            <div class="section">
+                <h3>Hashkiveinu</h3>
+                <p>Help us lie down, O LORD our God, in peace, and rise up, O our King, to life. Spread over us Your canopy of peace. Direct us with Your good counsel, and save us for the sake of Your name. Shield us and remove from us every enemy, plague, sword, famine and sorrow. Remove the adversary from before and behind us. Shelter us in the shadow of Your wings, for You, God, are our Guardian and Deliverer; You, God, are a gracious and compassionate King. Guard our going out and our coming in, for life and peace, from now and for ever. Blessed are You, LORD, who guards His people Israel for ever.</p>
+            </div>
+
+            <div class="section">
+                <h2>Amida</h2>
+                <p class="instruction">When I proclaim the LORD's name, give glory to our God. O LORD, open my lips, so that my mouth may declare Your praise.</p>
+                
+                <h3>Patriarchs</h3>
+                <p>Blessed are You, LORD our God and God of our fathers, God of Abraham, God of Isaac and God of Jacob; the great, mighty and awesome God, God Most High, who bestows acts of loving-kindness and creates all, who remembers the loving-kindness of the fathers and will bring a Redeemer to their children's children for the sake of His name, in love.</p>
+                <div class="special-day">
+                    <span class="special-day-title">Tussen Rosh HaShana & Yom Kippur:</span>
+                    Remember us for life, O King who desires life, and write us in the book of life – for Your sake, O God of life.
+                </div>
+                <p>King, Helper, Savior, Shield: Blessed are You, LORD, Shield of Abraham.</p>
+
+                <h3>Divine Might</h3>
+                <p>You are eternally mighty, LORD. You give life to the dead and have great power to save.</p>
+                <div class="special-day">
+                    <span class="special-day-title">In de herfst & winter:</span> He makes the wind blow and the rain fall.<br>
+                    <span class="special-day-title">In Israël, in de lente:</span> He causes the dew to fall.
+                </div>
+                <p>He sustains the living with loving-kindness, and with great compassion revives the dead. He supports the fallen, heals the sick, sets captives free, and keeps His faith with those who sleep in the dust. Who is like You, Master of might, and to whom can You be compared, O King who brings death and gives life, and makes salvation grow?</p>
+                <div class="special-day">
+                    <span class="special-day-title">Tussen Rosh HaShana & Yom Kippur:</span>
+                    Who is like You, compassionate Father, who remembers His creatures in compassion, for life?
+                </div>
+                <p>Faithful are You to revive the dead. Blessed are You, LORD, who revives the dead.</p>
+
+                <h3>Holiness</h3>
+                <p>You are holy and Your name is holy, and holy ones praise You daily, Selah!</p>
+                <p>Blessed are You, LORD, the holy God.</p>
+                <div class="special-day">
+                    <span class="special-day-title">Tussen Rosh HaShana & Yom Kippur:</span>
+                    ...the holy King.
+                </div>
+
+                <h3>Knowledge</h3>
+                <p>You grace humanity with knowledge and teach mortals understanding. Grace us with the knowledge, understanding and discernment that come from You. Blessed are You, LORD, who graciously grants knowledge.</p>
+
+                <h3>Repentance</h3>
+                <p>Bring us back, our Father, to Your Torah. Draw us near, our King, to Your service. Lead us back to You in perfect repentance. Blessed are You, LORD, who desires repentance.</p>
+
+                <h3>Forgiveness</h3>
+                <p>Forgive us, our Father, for we have sinned. Pardon us, our King, for we have transgressed; for You pardon and forgive. Blessed are You, LORD, the gracious One who repeatedly forgives.</p>
+
+                <h3>Redemption</h3>
+                <p>Look on our affliction, plead our cause, and redeem us soon for Your name's sake, for You are a powerful Redeemer. Blessed are You, LORD, the Redeemer of Israel.</p>
+
+                <h3>Healing</h3>
+                <p>Heal us, LORD, and we shall be healed. Save us and we shall be saved, for You are our praise. Bring complete recovery for all our ailments, for You, God, King, are a faithful and compassionate Healer. Blessed are You, LORD, Healer of the sick of His people Israel.</p>
+
+                <h3>Prosperity</h3>
+                <p>Bless this year for us, LORD our God, and all its types of produce for good.</p>
+                <div class="special-day">
+                    <span class="special-day-title">In de winter:</span> Grant dew and rain as a blessing<br>
+                    <span class="special-day-title">In andere seizoenen:</span> Grant blessing
+                </div>
+                <p>on the face of the earth, and from its goodness satisfy us, blessing our year as the best of years. Blessed are You, LORD, who blesses the years.</p>
+
+                <h3>Ingathering of Exiles</h3>
+                <p>Sound the great shofar for our freedom, raise high the banner to gather our exiles, and gather us together from the four quarters of the earth. Blessed are You, LORD, who gathers the dispersed of His people Israel.</p>
+
+                <h3>Justice</h3>
+                <p>Restore our judges as at first, and our counselors as at the beginning, and remove from us sorrow and sighing. May You alone, LORD, reign over us with loving-kindness and compassion, and vindicate us in justice. Blessed are You, LORD, the King who loves righteousness and justice.</p>
+                <div class="special-day">
+                    <span class="special-day-title">Tussen Rosh HaShana & Yom Kippur:</span>
+                    ...the King of justice.
+                </div>
+
+                <h3>Against Informers</h3>
+                <p>For the slanderers let there be no hope, and may all wickedness perish in an instant. May all Your people's enemies swiftly be cut down. May You swiftly uproot, crush, cast down and humble the arrogant swiftly in our days. Blessed are You, LORD, who destroys enemies and humbles the arrogant.</p>
+
+                <h3>The Righteous</h3>
+                <p>To the righteous, the pious, the elders of Your people the house of Israel, the remnant of their scholars, the righteous converts, and to us, may Your compassion be aroused, LORD our God. Grant a good reward to all who sincerely trust in Your name. Set our lot with them, so that we may never be ashamed, for in You we trust. Blessed are You, LORD, who is the support and trust of the righteous.</p>
+
+                <h3>Rebuilding Jerusalem</h3>
+                <p>To Jerusalem, Your city, may You return in compassion, and may You dwell in it as You promised. May You rebuild it rapidly in our days as an everlasting structure, and install within it soon the throne of David. Blessed are You, LORD, who builds Jerusalem.</p>
+
+                <h3>Kingdom of David</h3>
+                <p>May the offshoot of Your servant David soon flower, and may his pride be raised high by Your salvation, for we wait for Your salvation all day. Blessed are You, LORD, who makes the glory of salvation flourish.</p>
+
+                <h3>Shma Koleinu</h3>
+                <p>Listen to our voice, LORD our God. Spare us and have compassion on us, and in compassion and favor accept our prayer, for You, God, listen to prayers and pleas. Do not turn us away, O our King, empty-handed from Your presence, for You listen with compassion to the prayer of Your people Israel. Blessed are You, LORD, who listens to prayer.</p>
+
+                <h3>Temple Service</h3>
+                <p>Find favor, LORD our God, in Your people Israel and their prayer. Restore the service to Your most holy House, and accept in love and favor the fire-offerings of Israel and their prayer. May the service of Your people Israel always find favor with You.</p>
+                <div class="special-day">
+                    <span class="special-day-title">Op Rosh Hodesh (Ya'aleh V'Yavo):</span>
+                    Our God and God of our ancestors, may there rise, come, reach, appear, be favored, heard, regarded and remembered before You: our recollection and remembrance, the remembrance of our ancestors, the remembrance of the Messiah son of David Your servant, the remembrance of Jerusalem Your holy city, and the remembrance of all Your people the house of Israel – for deliverance and well-being, grace, loving-kindness and compassion, life and peace, on this day of Rosh Hodesh. On it remember us, LORD our God, for good; recollect us for blessing, and deliver us for life. In accord with Your promise of salvation and compassion, spare us and be gracious to us; have compassion on us and deliver us, for our eyes are turned to You because You, God, are a gracious and compassionate King.
+                </div>
+                <p>And may our eyes witness Your return to Zion in compassion. Blessed are You, LORD, who restores His Presence to Zion.</p>
+
+                <h3>Thanksgiving</h3>
+                <p>We give thanks to You, for You are the LORD our God and God of our ancestors for ever and all time. You are the Rock of our lives, Shield of our salvation from generation to generation. We will thank You and declare Your praise for our lives, which are entrusted into Your hand; for our souls, which are placed in Your charge; for Your miracles which are with us every day; and for Your wonders and favors at all times, evening, morning and midday. You are good – for Your compassion never fails. You are compassionate – for Your loving-kindnesses never cease. We have always put our hope in You.</p>
+                
+                <div class="special-day">
+                    <span class="special-day-title">Op Hanukka / Purim (Al HaNissim):</span>
+                    [We thank You also] for the miracles, the redemption, the mighty deeds, the salvations, and the victories in battle which You performed for our ancestors in those days, at this time. (Volledige tekst bij Brachot)
+                </div>
+
+                <p>For all these things may Your name be blessed and exalted, our King, continually, for ever and all time.</p>
+                <div class="special-day">
+                    <span class="special-day-title">Tussen Rosh HaShana & Yom Kippur:</span>
+                    And write, for a good life, all the children of Your covenant.
+                </div>
+                <p>Let all that lives thank You, Selah! and praise Your name in truth, God, our Savior and Help, Selah! Blessed are You, LORD, whose name is "the Good" and to whom thanks are due.</p>
+
+                <h3>Peace</h3>
+                <p>Grant great peace to Your people Israel for ever, for You are the sovereign LORD of all peace; and may it be good in Your eyes to bless Your people Israel at every time, at every hour, with Your peace. Blessed are You, LORD, who blesses His people Israel with peace.</p>
+            </div>
+
+            <div class="section">
+                <h2>Conclusion</h2>
+                <p>My God, guard my tongue from evil and my lips from deceitful speech. To those who curse me, let my soul be silent; may my soul be to all like the dust. Open my heart to Your Torah and let my soul pursue Your commandments. As for all who plan evil against me, swiftly thwart their counsel and frustrate their plans. Act for the sake of Your name; act for the sake of Your right hand; act for the sake of Your holiness; act for the sake of Your Torah.</p>
+                <p>May the words of my mouth and the meditation of my heart find favor before You, LORD, my Rock and Redeemer.</p>
+                <p>May He who makes peace in His high places, make peace for us and all Israel – and say: Amen.</p>
+            </div>
+
+            <div class="section">
+                <h2>Aleinu</h2>
+                <p>It is our duty to praise the Master of all, and ascribe greatness to the Author of creation, who has not made us like the nations of the lands nor placed us like the families of the earth; who has not made our portion like theirs, nor our destiny like all their multitudes. But we bow in worship and thank the Supreme King of kings, the Holy One, blessed be He, who extends the heavens and establishes the earth, whose throne of glory is in the heavens above, and whose power's Presence is in the highest of heights. He is our God; there is no other. Truly He is our King, there is none else, as it is written in His Torah: "You shall know and take to heart this day that the LORD is God, in heaven above and on earth below. There is no other."</p>
+                <p>Therefore, we place our hope in You, LORD our God, that we may soon see the glory of Your power, when You will remove abominations from the earth, and idols will be utterly destroyed, when the world will be perfected under the sovereignty of the Almighty, when all humanity will call on Your name, to turn all the earth's wicked toward You. All the world's inhabitants will realize and know that to You every knee must bow and every tongue swear loyalty. Before You, LORD our God, they will kneel and bow down and give honor to Your glorious name. They will all accept the yoke of Your kingdom, and You will reign over them soon and for ever. For the kingdom is Yours, and to all eternity You will reign in glory, as it is written in Your Torah: "The LORD will reign for ever and ever." And it is said: "Then the LORD shall be King over all the earth; on that day the LORD shall be One and His name One."</p>
+            </div>
+        </div>
+
+        <!-- BRACHOT CONTENT -->
+        <div id="brachot" class="tab-content">
+            <h1>Brachot Acharonot</h1>
+            <span class="instruction" style="text-align: center;">Zegeningen na het eten & drinken (Door de week)</span>
+
+            <!-- BOREI NEFASHOT -->
+            <div class="section">
+                <h2>1. Borei Nefashot</h2>
+                <p class="instruction">Voor overig eten en drinken (vlees, vis, groenten, fruit, water, frisdrank, etc.)</p>
+                <p class="dutch">Gezegend bent U, EEUWIGE onze God, Koning van het heelal, Schepper van talloze levende wezens en hun behoeften, voor alles wat U geschapen hebt om daarmee de ziel van elk levend wezen in leven te houden. Gezegend is Hij die het Leven van de werelden is.</p>
+                <p class="english">Blessed are You, LORD our God, King of the universe, Creator of numerous living beings and their needs, for all the things You have created with which to sustain the soul of every living being. Blessed is He who is the Life of the worlds.</p>
+            </div>
+
+            <!-- ME'EIN SHALOSH -->
+            <div class="section">
+                <h2>2. Me'ein Shalosh</h2>
+                <p class="instruction">Voor graanproducten (geen brood), wijn/druivensap, en de zeven soorten vruchten uit Israël.</p>
+                <p class="dutch">Gezegend bent U, EEUWIGE onze God, Koning van het heelal, voor het/de<br>
+                [bij graan: <strong>voedsel en de voeding</strong>]<br>
+                [bij wijn: <strong>de wijnstok en de vrucht van de wijnstok</strong>]<br>
+                [bij fruit: <strong>de boom en de vrucht van de boom</strong>]<br>
+                en voor de opbrengst van het veld; en voor het begeerlijke, goede en uitgestrekte land dat U heeft behaagd als erfdeel aan onze voorouders te geven, om van de vruchten te eten en verzadigd te worden met het goede ervan.</p>
+                <p class="english">Blessed are You, LORD our God, King of the universe, for the<br>
+                [on grain: <strong>sustenance and the nourishment</strong>]<br>
+                [on wine: <strong>vine and the fruit of the vine</strong>]<br>
+                [on fruit: <strong>tree and the fruit of the tree</strong>]<br>
+                and for the produce of the field; and for the desirable, good and spacious land that You were pleased to give as a heritage to our ancestors, to eat of its fruit and to be satisfied with its goodness.</p>
+
+                <p class="dutch">Heb erbarmen, EEUWIGE onze God, over Israël Uw volk, over Jeruzalem Uw stad, over Sion de rustplaats van Uw Heerlijkheid, over Uw altaar en over Uw Tempel. Herbouw Jeruzalem, de heilige stad, spoedig in onze dagen, breng ons erheen en laat ons erin verheugen, en wij zullen U zegenen in heiligheid en reinheid.</p>
+                <p class="english">Have compassion, LORD our God, on Israel Your people, on Jerusalem Your city, on Zion the resting place of Your Glory, on Your altar, and on Your Temple. Rebuild Jerusalem, the holy city, speedily in our days, and bring us up into it and make us rejoice in it, and we will bless You in holiness and purity.</p>
+
+                <div class="special-day">
+                    <span class="special-day-title">Op Rosh Chodesh:</span>
+                    <p class="dutch">En gedenk ons ten goede op deze dag van Rosh Chodesh.</p>
+                    <p class="english">And remember us for good on this day of Rosh Chodesh.</p>
+                </div>
+                
+                <p class="dutch">Want U, EEUWIGE, bent goed en doet goed aan allen, en wij danken U voor het land en voor de voeding, de vrucht van de wijnstok en de vruchten. Gezegend bent U, EEUWIGE, voor het land en voor de voeding, de vrucht van de wijnstok en de vruchten.</p>
+                <p class="english">For You, LORD, are good and do good to all, and we offer thanks to You for the land and for the sustenance, the fruit of the vine and the fruits. Blessed are You, LORD, for the land and for the sustenance, the fruit of the vine and the fruits.</p>
+            </div>
+
+            <!-- BIRKAT HAMAZON -->
+            <div class="section">
+                <h2>3. Birkat Hamazon</h2>
+                <h3>1. Hazan (Zegening voor de voeding)</h3>
+                <p class="dutch">Gezegend bent U, EEUWIGE onze God, Koning van het heelal, die de hele wereld voedt in Zijn goedheid, met genade, liefdevolle trouw en erbarmen. Hij geeft voedsel aan alle vlees, want Zijn liefdevolle trouw is eeuwigdurend. En door Zijn grote goedheid heeft het ons nooit aan voedsel ontbroken, en moge het ons nooit daaraan ontbreken voor altijd en eeuwig, omwille van Zijn grote naam. For He is God who nourishes and sustains all, does good to all, and prepares food for all His creatures which He has created. Blessed are You, LORD, who nourishes all.</p>
+                <p class="english">Blessed are You, LORD our God, King of the universe, who nourishes the entire world in His goodness, with grace, loving-kindness, and compassion. He gives food to all flesh, for His loving-kindness is everlasting. And through His great goodness, we have never lacked, and may we never lack food for ever and ever, for the sake of His great name. For He is God who nourishes and sustains all, does good to all, and prepares food for all His creatures which He has created. Blessed are You, LORD, who nourishes all.</p>
+
+                <div class="special-day">
+                    <span class="special-day-title">Op Chanoeka (Al HaNissim):</span>
+                    <p class="dutch">[Wij danken U ook] voor de wonderen, de verlossing, de machtige daden, de reddingen en de overwinningen in de strijd die U voor onze voorouders hebt verricht in die dagen, in deze tijd. In de dagen van Mattityahoe, zoon van Jochanan de Hogepriester, de Hasmoneeër, en zijn zonen, toen het goddeloze Griekse koninkrijk opstond tegen Uw volk Israël om hen Uw Tora te doen vergeten en hen te dwingen de inzettingen van Uw wil te overtreden. Toen was het dat U in Uw grote erbarmen hen bijstond in de tijd van hun nood. U verdedigde hun zaak, berechtte hun geschil en wreekte het hun aangedane onrecht. U leverde de sterken over in de handen van de zwakken, de velen in de handen van de weinigen, de onreinen in de handen van de reinen, de goddelozen in de handen van de rechtvaardigen, en de overmoedigen in de handen van hen die zich bezighielden met de studie van Uw Tora. U maakte Uzelf een grote en heilige naam in Uw world, en voor Uw volk Israël verrichtte U een grote redding en verlossing als op deze dag. Daarna kwamen Uw kinderen naar het binnenste van Uw Huis, ontruimden Uw tempelhal, reinigden Uw heiligdom, staken lichten aan in Uw heilige voorhoven en stelden deze acht dagen van Chanoeka in om Uw grote naam te danken en te prijzen.</p>
+                    <p class="english">[We thank You also] for the miracles, the redemption, the mighty deeds, the salvations, and the victories in battle which You performed for our ancestors in those days, at this time. In the days of Mattityahu, son of Yohanan, the High Priest, the Hasmonean, and his sons, the wicked Greek kingdom rose up against Your people Israel to make them forget Your Torah and to force them to transgress the statutes of Your will. It was then that You in Your great compassion stood by them in the time of their distress. You championed their cause, judged their claim, and avenged their wrong. You delivered the strong into the hands of the weak, the many into the hands of the few, the impure into the hands of the pure, the wicked into the hands of the righteous, and the arrogant into the hands of those who were engaged in the study of Your Torah. You made for Yourself great and holy renown in Your world, and for Your people Israel You performed a great salvation and redemption as of this very day. Your children then entered the holiest part of Your House, cleansed Your Temple, purified Your Sanctuary, kindled lights in Your holy courts, and designated these eight days of Hanukka for giving thanks and praise to Your great name.</p>
+                </div>
+
+                <div class="special-day">
+                    <span class="special-day-title">Op Poeriem (Al HaNissim):</span>
+                    <p class="dutch">[Wij danken U ook] voor de wonderen, de verlossing, de machtige daden, de reddingen en de overwinningen in de strijd die U voor onze voorouders hebt verricht in die dagen, in deze tijd. In de dagen van Mordechai en Esther, in de hoofdstad Shushan, toen de goddeloze Haman tegen hen opstond en zocht alle Joden te vernietigen, te doden en uit te roeien, van jong tot oud, kinderen en vrouwen, op één dag, de dertiende dag van de twaalfde maand, de maand Adar, en hun bezittingen te plunderen. Toen verijdelde U in Uw grote erbarmen zijn beraadslagingen, maakte U zijn plannen ongedaan en liet U zijn snode opzet op zijn eigen hoofd terugkeren, zodat men hem en zijn zonen aan de galg hing.</p>
+                    <p class="english">[We thank You also] for the miracles, the redemption, the mighty deeds, the salvations, and the victories in battle which You performed for our ancestors in those days, at this time. In the days of Mordekhai and Esther, in Shushan the capital, the wicked Haman rose up against them and sought to destroy, slay and exterminate all the Jews, young and old, children and women, on one day, the thirteenth day of the twelfth month, which is the month of Adar, and to plunder their possessions. Then You in Your great compassion thwarted his counsel, frustrated his plans, and caused his scheme to recoil on his own head, so that they hanged him and his sons on the gallows.</p>
+                </div>
+
+                <div class="special-day">
+                    <span class="special-day-title">Op Rosh Chodesh (Ya'aleh V'Yavo):</span>
+                    <p class="dutch">Onze God en God van onze vaderen, moge opstijgen, komen, bereiken, verschijnen, welgevallig zijn, gehoord, opgemerkt en herdacht worden voor Uw aangezicht: onze gedachtenis en onze herinnering, de gedachtenis van onze vaderen, de gedachtenis van de Messias, de zoon van David Uw dienaar, de gedachtenis van Jeruzalem Uw heilige stad, en de gedachtenis van Uw gehele volk, het huis van Israël – voor redding en welzijn, genade, liefdevolle trouw en erbarmen, leven en vrede, op deze dag van Rosh Chodesh. Gedenk ons op deze dag, EEUWIGE onze God, ten goede; herinner ons voor zegen en verlos ons voor het leven. En volgens Uw belofte van redding en erbarmen, ontzie ons en wees ons genadig; heb medelijden met ons en verlos ons, want onze ogen zijn op U gericht, omdat U, o God, een genadig en barmhartig Koning bent.</p>
+                    <p class="english">Our God and God of our ancestors, may there rise, come, reach, appear, be favored, heard, regarded and remembered before You: our recollection and remembrance, the remembrance of our ancestors, the remembrance of the Messiah son of David Your servant, the remembrance of Jerusalem Your holy city, and the remembrance of all Your people the house of Israel – for deliverance and well-being, grace, loving-kindness and compassion, life and peace, on this day of Rosh Hodesh. On it remember us, LORD our God, for good; recollect us for blessing, and deliver us for life. In accord with Your promise of salvation and compassion, spare us and be gracious to us; have compassion on us and deliver us, for our eyes are turned to You because You, God, are a gracious and compassionate King.</p>
+                </div>
+                
+                <p class="dutch">Moge Hij die vrede maakt in Zijn hoge sferen, vrede maken voor ons en voor heel Israël – en zeg: Amen.</p>
+                <p class="english">May He who makes peace in His high places, make peace for us and all Israel – and say: Amen.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            Sidoer Digitaal - Ashkenaz Traditie
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.className += " active";
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
